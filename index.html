@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waaahh..ter Product Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+        }
+        .container {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .feature-button {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .feature-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .feature-button.active {
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.5);
+            transform: scale(1.02);
+        }
+        .image-container img {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 flex items-center justify-center min-h-screen p-4 md:p-8">
+    <div class="container max-w-4xl w-full mx-auto p-6 md:p-10 bg-gray-800 rounded-xl shadow-2xl">
+
+        <!-- Title Section -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-blue-400 mb-2">Our Product: Waaahh..ter</h1>
+            <p class="text-lg text-gray-400">The result of our meticulous research and development.</p>
+        </header>
+
+        <!-- Main Content (Image & Statement) -->
+        <main class="flex flex-col items-center gap-8 mb-10">
+            <div id="image-container" class="w-full flex justify-center items-center h-80 bg-gray-700 rounded-xl shadow-inner overflow-hidden relative">
+                <img id="product-image" class="w-full h-full object-contain transition-all duration-500" src="https://i.postimg.cc/BQj2SfFb/chat-GPT-Image-Aug-18-2025-06-47-38-PM.png" alt="Waaahh..ter bottle image">
+            </div>
+            <p id="image-statement" class="text-center text-xl font-semibold text-gray-300 min-h-[3rem]">Pure, refreshing, and professionally crafted for your health.</p>
+        </main>
+
+        <!-- Feature Buttons -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <button id="quality-button" class="feature-button px-4 py-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 active">
+                Premium Quality
+            </button>
+            <button id="minerals-button" class="feature-button px-4 py-3 bg-gray-700 text-gray-300 font-bold rounded-xl shadow-lg hover:bg-gray-600 transition-all duration-300 transform hover:scale-105">
+                Mineral Enriched
+            </button>
+            <button id="tamperproof-button" class="feature-button px-4 py-3 bg-gray-700 text-gray-300 font-bold rounded-xl shadow-lg hover:bg-gray-600 transition-all duration-300 transform hover:scale-105">
+                Tamper-Proof Cap
+            </button>
+            <button id="certified-button" class="feature-button px-4 py-3 bg-gray-700 text-gray-300 font-bold rounded-xl shadow-lg hover:bg-gray-600 transition-all duration-300 transform hover:scale-105">
+                FSSAI & BIS Certified
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.feature-button');
+            const imageContainer = document.getElementById('image-container');
+            const imageStatement = document.getElementById('image-statement');
+
+            const features = {
+                'quality-button': {
+                    content: `<img class="w-full h-full object-contain transition-all duration-500" src="https://i.postimg.cc/BQj2SfFb/chat-GPT-Image-Aug-18-2025-06-47-38-PM.png" alt="Waaahh..ter bottle image">`,
+                    statement: 'Pure, refreshing, and professionally crafted for your health.'
+                },
+                'minerals-button': {
+                    content: `<img class="w-full h-full object-contain transition-all duration-500" src="https://i.postimg.cc/zvmHPyMz/chat-GPT-Image-Aug-18-2025-06-35-04-PM.png" alt="Waaahh..ter bottle image with minerals">`,
+                    statement: 'Our special process adds essential minerals, making every sip healthy and refreshing.'
+                },
+                'tamperproof-button': {
+                    content: `<img class="w-full h-full object-contain transition-all duration-500" src="https://i.postimg.cc/CMG6vfrd/Nice-Png-bottle-cap-png-776393.png" alt="Close-up of tamper-proof cap">`,
+                    statement: 'The secure seal of our tamper-proof cap ensures a hygienic product with zero human contact after packaging.'
+                },
+                'certified-button': {
+                    content: `
+                        <div class="flex items-center justify-center p-4 bg-white rounded-xl shadow-md">
+                            <img src="https://i.postimg.cc/vZppSMhY/1707841493fssai-logo-png.png" class="w-1/2 object-contain" alt="FSSAI Logo">
+                            <img src="https://i.postimg.cc/9F9Yf3TS/pngwing-com.png" class="w-1/2 object-contain" alt="BIS Logo">
+                        </div>
+                    `,
+                    statement: 'We are certified by FSSAI and BIS, meeting the highest standards of quality and safety for your peace of mind.'
+                }
+            };
+
+            const updateActiveButton = (activeButton) => {
+                buttons.forEach(button => {
+                    button.classList.remove('active', 'bg-blue-600', 'text-white');
+                    button.classList.add('bg-gray-700', 'text-gray-300');
+                });
+                activeButton.classList.add('active', 'bg-blue-600', 'text-white');
+                activeButton.classList.remove('bg-gray-700', 'text-gray-300');
+            };
+
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const feature = features[button.id];
+                    imageContainer.innerHTML = feature.content;
+                    imageStatement.textContent = feature.statement;
+                    updateActiveButton(button);
+                });
+            });
+
+            // Set the initial active button and image
+            updateActiveButton(document.getElementById('quality-button'));
+        });
+    </script>
+</body>
+
+</html>
